@@ -1,0 +1,83 @@
+h1, h2 {
+    font-family: Arial, sans-serif;
+    margin-bottom: 10px;
+}
+
+.project-card {
+    border: 1px solid #3f4627;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #64b6ec;
+}
+
+.project-card h3 {
+    margin-top: 0;
+}
+
+.task {
+    border-left: 4px solid #356afd;
+    padding: 8px;
+    margin: 8px 0;
+    background: #fff;
+}
+
+.task.completed {
+    opacity: 0.6;
+    border-left: 4px solid #999;
+    text-decoration: line-through;
+}
+
+.create-project {
+    background: #356afd;
+    border: 1px solid #d6e4ff;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px #000000;
+}
+
+.create-project h2 {
+    margin-top: 0;
+    color: #000000;
+}
+
+.create-project input {
+    display: block;
+    margin: 8px 0;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 250px;
+}
+
+.create-project button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #64b6ec;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.create-project button:hover {
+    background: #1e40af;
+}
+
+input, select {
+    display: block;
+    margin: 6px 0;
+    padding: 6px;
+    width: 250px;
+}
+
+button {
+    margin-top: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}

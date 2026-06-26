@@ -1,0 +1,70 @@
+<h1>Dashboard</h1>
+
+<h2>Projetos</h2>
+
+@for (project of projects; track project.id) {
+    <div class="project-card">
+        <h3>{{ project.name }}</h3>
+        <p>{{ project.description }}</p>
+
+        <h4>Tarefas</h4>
+
+        @if (project.tasks.length === 0) {
+            <p>Sem tarefas</p>
+        }
+
+        @for (task of project.tasks; track task.id) {
+            <div class="task" [class.completed]="task.status === 'concluída'">
+                <strong>{{ task.title }}</strong>
+                <p>{{ task.description }}</p>
+                <p>Estado: {{ task.status }}</p>
+                <p>Data: {{ task.dueDate }}</p>
+
+                <button (click)="completeTask(task)">
+                    Concluir
+                </button>
+
+                <button (click)="deleteTask(project, task.id)">
+                    Eliminar Tarefa
+                </button>
+            </div>
+        }
+
+        <h4>Adicionar Tarefa</h4>
+
+        <input type="text" placeholder="Título" #title>
+        <br><br>
+        <input type="text" placeholder="Descrição" #desc>
+        <br><br>
+        <input type="date" #date>
+        <br><br>
+
+        <select #status>
+            <option value="pendente">Pendente</option>
+            <option value="em progresso">Em progresso</option>
+            <option value="concluída">Concluída</option>
+        </select>
+
+        <br><br>
+
+        <button (click)="addTask(project.id, title, desc, date, status)">
+            Adicionar Tarefa
+        </button>
+
+        <button (click)="deleteProject(project.id)">
+            Eliminar Projeto
+        </button>
+    </div>
+}
+
+<div class="create-project">
+    <h2>Criar Projeto</h2>
+
+    <input type="text" placeholder="Nome do projeto" #name>
+    <input type="text" placeholder="Descrição" #description>
+    <br><br>
+
+    <button (click)="addProject(name, description)">
+        Adicionar Projeto
+    </button>
+</div>    
