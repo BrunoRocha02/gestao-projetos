@@ -7,6 +7,10 @@
         <h3>{{ project.name }}</h3>
         <p>{{ project.description }}</p>
 
+        <p>Total de tarefas: {{ project.tasks.length }}</p>
+        <p>Concluídas: {{ getCompletedTasks(project) }}</p>
+        <p class="progress">Progresso: {{ getProgress(project) }}%</p>
+
         <h4>Tarefas</h4>
 
         @if (project.tasks.length === 0) {
@@ -20,13 +24,46 @@
                 <p>Estado: {{ task.status }}</p>
                 <p>Data: {{ task.dueDate }}</p>
 
-                <button (click)="completeTask(task)">
+                <button class="complete-btn" (click)="completeTask(project.id, task.id)">
                     Concluir
                 </button>
 
-                <button (click)="deleteTask(project, task.id)">
+                <button class="delete-btn" (click)="deleteTask(project, task.id)">
                     Eliminar Tarefa
                 </button>
+
+                <button class="edit-btn" (click)="startEditTask(task)">
+                    Editar Tarefa
+                </button>
+                
+                @if (editingTaskId === task.id) {
+
+                    <br><br>
+
+                    <input type="text" [(ngModel)]="editTaskTitle" placeholder="Título">
+
+                    <br><br>
+
+                    <input type="text" [(ngModel)]="editTaskDescription" placeholder="Descrição">
+
+                    <br><br>
+
+                    <input type="date" [(ngModel)]="editTaskDate">
+
+                    <br><br>
+
+                    <select [(ngModel)]="editTaskStatus">
+                        <option value="pendente">Pendente</option>
+                        <option value="em progresso">Em progresso</option>
+                        <option value="concluída">Concluída</option>
+                    </select>
+
+                    <br><br>
+
+                    <button (click)="saveTaskEdit(project, task)">
+                        Guardar Alterações
+                    </button>
+                }
             </div>
         }
 
@@ -47,13 +84,38 @@
 
         <br><br>
 
-        <button (click)="addTask(project.id, title, desc, date, status)">
+        <button class="add-btn" (click)="addTask(project.id, title, desc, date, status)">
             Adicionar Tarefa
         </button>
+
+        @if (taskError) {
+            <p>{{ taskError }}</p>
+        }
 
         <button (click)="deleteProject(project.id)">
             Eliminar Projeto
         </button>
+
+        <button (click)="startEditProject(project)">
+            Editar Projeto
+        </button>
+
+        @if (editingProjectId === project.id) {
+
+            <br><br>
+
+            <input type="text" [(ngModel)]="editProjectName" placeholder="Novo nome">
+
+            <br><br>
+
+            <input type="text" [(ngModel)]="editProjectDescription" placeholder="Nova descrição">
+
+            <br><br>
+
+            <button (click)="saveProjectEdit(project)">
+                Guardar Alterações
+            </button>
+        }
     </div>
 }
 
@@ -67,4 +129,8 @@
     <button (click)="addProject(name, description)">
         Adicionar Projeto
     </button>
+
+    @if (projectError) {
+        <p>{{ projectError }}</p>
+    }
 </div>    

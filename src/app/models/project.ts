@@ -1,8 +1,10 @@
 import { Task } from './task';
 
-export interface Project {
-    id: number;
-    name: string;
-    description: string;
-    tasks: Task[];
+export class Project {
+    constructor(
+      public id: number,
+      public name: string,
+      public description: string,
+      public tasks: Task[] = []
+    ) {}  
 }

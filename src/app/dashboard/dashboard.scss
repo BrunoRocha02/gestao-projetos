@@ -1,14 +1,21 @@
+body {
+    background: #eef5ff;
+    margin: 20px;
+    font-family: Arial, sans-serif;
+}
+
 h1, h2 {
     font-family: Arial, sans-serif;
     margin-bottom: 10px;
 }
 
 .project-card {
-    border: 1px solid #3f4627;
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 16px;
+    border: 1px solid #356afd;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
     background: #64b6ec;
+    box-shadow: 0 2px 8px #000000;
 }
 
 .project-card h3 {
@@ -17,9 +24,16 @@ h1, h2 {
 
 .task {
     border-left: 4px solid #356afd;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px #000000;
     padding: 8px;
     margin: 8px 0;
     background: #fff;
+}
+
+.progress {
+    font-weight: bold;
+    color: #1e3a8a;
 }
 
 .task.completed {
@@ -67,15 +81,57 @@ h1, h2 {
 
 input, select {
     display: block;
-    margin: 6px 0;
-    padding: 6px;
-    width: 250px;
+    margin: 8px 0;
+    padding: 8px;
+    width: 260px;
+    border-radius: 6px;
+    border: 1px solid #b8c8e6;
+}
+
+.complete-btn {
+    background: #28a745;
+    color: white;
+}
+
+.complete-btn:hover {
+    background: #218838;
+}
+
+.edit-btn {
+    background: #ffc107;
+    color: black;
+}
+
+.edit-btn:hover {
+    background: #e0a800;
+}
+
+.delete-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #bb2d3b;
+}
+
+.add-btn {
+    background: #356afd;
+    color: white;
+}
+
+.add-btn:hover {
+    background: #1e40af;
 }
 
 button {
-    margin-top: 8px;
-    padding: 6px 10px;
+    margin-top: 10px;
+    margin-right: 8px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover {
